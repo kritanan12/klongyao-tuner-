@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Drum Tuner Pro - Expert Data</title>
+
+    <!-- ผูกบัตรประจำตัวแอป (PWA) -->
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#d35400">
+
+    <!-- รองรับ iPhone/iPad (Safari ใช้แท็กเฉพาะของ Apple) -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="กลองยาวจูนเนอร์">
+
+    <style>
+        :root { --primary: #d35400; --secondary: #2c3e50; --gold: #f1c40f; --bg: #fdf2e9; --blue: #2980b9; --banana: #f1c40f; --success: #27ae60; }
+        body { font-family: 'Sarabun', sans-serif; background: #eee; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .app-container { background: white; width: 100%; max-width: 450px; padding: 25px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center; }
+        h2 { color: var(--secondary); margin-top: 0; margin-bottom: 5px; }
+        .expert-badge { background: var(--gold); color: #000; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 12px; margin-bottom: 15px; display: inline-block; }
+        .option-group { margin-bottom: 15px; text-align: left; }
+        .option-label { font-size: 14px; font-weight: bold; color: #555; margin-bottom: 8px; display: block; border-left: 4px solid var(--primary); padding-left: 8px; }
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .chip { flex: 1; min-width: 125px; padding: 10px; border: 2px solid #ddd; border-radius: 12px; cursor: pointer; background: white; font-weight: bold; font-size: 13px; transition: 0.3s; }
+        .chip.active { border-color: var(--primary); background: var(--primary); color: white; }
+        .chip.banana-mode.active { border-color: #d4ac0d; background: var(--banana); color: #000; }
+        .chip.no-mass.active { border-color: var(--blue); background: var(--blue); color: white; }
+        .tuner-display { background: #1a1a1a; color: #00ff00; border-radius: 25px; padding: 30px 10px; margin: 20px 0; border: 5px solid #333; box-shadow: inset 0 0 20px #000; }
+        .hz-text { font-size: 50px; font-family: monospace; text-shadow: 0 0 10px #00ff00; }
+        .needle-container { position: relative; height: 50px; width: 100%; margin-top: 10px; border-bottom: 2px solid #333; }
+        .needle { width: 4px; height: 60px; background: #ff0000; margin: 0 auto; transform-origin: bottom center; transition: 0.1s; border-radius: 2px; transform: rotate(0deg); }
+        .advice-card { background: var(--bg); border-radius: 15px; padding: 20px; text-align: left; border-left: 6px solid var(--primary); margin-top: 15px; min-height: 100px; }
+        .advice-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; font-size: 18px; }
+        .expert-ref { font-size: 13px; color: #666; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ccc; }
+        .btn-main { width: 100%; padding: 20px; border-radius: 50px; border: none; background: var(--secondary); color: white; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="expert-badge">ระบบตั้งเสียงกลองยาวมาตรฐาน (Range Mode)</div>
+    <h2>🥁 จูนเนอร์กลองยาว</h2>
+
+    <div class="option-group">
+        <span class="option-label">กล้วยบด (ติดแบบโดนัท)</span>
+        <div class="chips">
+            <button class="chip banana-mode active" onclick="setTarget(144, 148, 'D3', '14.96ก.', '9.5นิ้ว', '93.50dB', 'banana', this)">กลอง 9.5 นิ้ว</button>
+            <button class="chip banana-mode" onclick="setTarget(154.5, 157, 'D#3', '20.71ก.', '11นิ้ว', '94.05dB', 'banana', this)">กลอง 11 นิ้ว</button>
+        </div>
+    </div>
+
+    <div class="option-group">
+        <span class="option-label">กล้วยบด (ติดแบบวงกลม)</span>
+        <div class="chips">
+            <button class="chip banana-mode" onclick="setTarget(144, 148, 'D3', '19.2ก.', '9.5นิ้ว', '93.50dB', 'banana', this)">กลอง 9.5 นิ้ว</button>
+            <button class="chip banana-mode" onclick="setTarget(144, 148, 'D3', '18.9ก.', '11นิ้ว', '94.05dB', 'banana', this)">กลอง 11 นิ้ว</button>
+        </div>
+    </div>
+
+    <div class="option-group">
+        <span class="option-label">ข้าวเหนียว (สูตรดั้งเดิม)</span>
+        <div class="chips">
+            <button class="chip" onclick="setTarget(138.69, 141, 'C#3', '18.8ก.', '9.5นิ้ว', '92.74dB', 'rice', this)">กลอง 9.5 นิ้ว</button>
+            <button class="chip" onclick="setTarget(155.64, 157, 'D#3', '26.8ก.', '11นิ้ว', '93.05dB', 'rice', this)">กลอง 11 นิ้ว</button>
+        </div>
+    </div>
+
+    <div class="option-group">
+        <span class="option-label">กลองเปล่า (ไม่ติดวัสดุ)</span>
+        <div class="chips">
+            <button class="chip no-mass" onclick="setTarget(180, 190, 'F#3', '0ก.', '9.5นิ้ว', '95.86dB', 'none', this)">กลองเปล่า 9.5 นิ้ว</button>
+            <button class="chip no-mass" onclick="setTarget(265.24, 270, 'A#3', '0ก.', '11นิ้ว', '97.11dB', 'none', this)">กลองเปล่า 11 นิ้ว</button>
+        </div>
+    </div>
+
+    <div class="tuner-display">
+        <div class="hz-text" id="current-hz">0.00</div>
+        <div style="color: #666; font-size: 14px;">ช่วงที่เหมาะสม: <span id="target-hz-display">144.68 - 148.00</span> Hz (<span id="target-note-display">D3</span>)</div>
+        <div class="needle-container">
+            <div class="needle" id="needle"></div>
+        </div>
+    </div>
+
+    <div class="advice-card" id="advice-card">
+        <div class="advice-title" id="status-label">สถานะ: ปิดไมค์</div>
+        <div id="advice-content">เลือกโหมดจูนด้านบนแล้วกดเริ่มวัดเสียง</div>
+        <div class="expert-ref" id="expert-ref">
+            อ้างอิง: ขนาด 9.5นิ้ว | มวล 14.96ก. | 93.50dB
+        </div>
+    </div>
+
+    <button id="start-btn" class="btn-main" onclick="toggleAudio()">เริ่มวัดเสียงจริง</button>
+</div>
+
+<script>
+    let audioContext = null, analyser = null, dataArray = null;
+    let isListening = false;
+    let targetMin = 144;
+    let targetMax = 148.00;
+    let currentMode = 'banana';
+
+    function setTarget(min, max, note, mass, size, db, mode, el) {
+        targetMin = min;
+        targetMax = max;
+        currentMode = mode;
+        document.getElementById('target-hz-display').innerText = `${min.toFixed(2)} - ${max.toFixed(2)}`;
+        document.getElementById('target-note-display').innerText = note;
+        document.getElementById('expert-ref').innerText = `อ้างอิง: ขนาด ${size} | มวล ${mass} | ระดับ ${db}`;
+        
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        
+        const card = document.getElementById('advice-card');
+        if (mode === 'none') card.style.borderLeftColor = '#2980b9';
+        else if (mode === 'banana') card.style.borderLeftColor = '#f1c40f';
+        else card.style.borderLeftColor = '#d35400';
+
+        if(!isListening) {
+            document.getElementById('status-label').innerText = "สถานะ: พร้อมวัดเสียง";
+            document.getElementById('status-label').style.color = "var(--primary)";
+            document.getElementById('advice-content').innerText = "ตีกลองเพื่อเปรียบเทียบกับช่วงความถี่ที่ดีที่สุด";
+        }
+    }
+
+    async function toggleAudio() {
+        if (isListening) { location.reload(); return; }
+        try {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const source = audioContext.createMediaStreamSource(stream);
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 2048;
+            source.connect(analyser);
+            dataArray = new Float32Array(analyser.fftSize);
+            isListening = true;
+            document.getElementById('start-btn').innerText = "หยุดการวัด";
+            document.getElementById('start-btn').style.background = "#c0392b";
+            updatePitch();
+        } catch (err) {
+            alert("กรุณาอนุญาตการเข้าถึงไมโครโฟน");
+        }
+    }
+
+    function updatePitch() {
+        if (!isListening) return;
+        analyser.getFloatTimeDomainData(dataArray);
+        const pitch = autoCorrelate(dataArray, audioContext.sampleRate);
+        if (pitch !== -1 && pitch < 600) {
+            document.getElementById('current-hz').innerText = pitch.toFixed(2);
+            updateUI(pitch);
+        }
+        requestAnimationFrame(updatePitch);
+    }
+
+    function autoCorrelate(buffer, sampleRate) {
+        let SIZE = buffer.length;
+        let rms = 0;
+        for (let i = 0; i < SIZE; i++) rms += buffer[i] * buffer[i];
+        rms = Math.sqrt(rms / SIZE);
+        if (rms < 0.02) return -1;
+        
+        let c = new Float32Array(SIZE);
+        for (let i = 0; i < SIZE; i++)
+            for (let j = 0; j < SIZE - i; j++)
+                c[i] = c[i] + buffer[j] * buffer[j + i];
+
+        let d = 0; while (c[d] > c[d + 1]) d++;
+        let maxval = -1, maxpos = -1;
+        for (let i = d; i < SIZE; i++) {
+            if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
+        }
+        return sampleRate / maxpos;
+    }
+
+    function updateUI(pitch) {
+        const needle = document.getElementById('needle');
+        const status = document.getElementById('status-label');
+        const advice = document.getElementById('advice-content');
+        const midPoint = (targetMin + targetMax) / 2;
+
+        // คำนวณความต่างจากค่ากลางเพื่อขยับเข็ม
+        let diff = pitch - midPoint;
+        let degree = diff * 4; // ปรับความไวของเข็ม
+        needle.style.transform = `rotate(${Math.max(-45, Math.min(45, degree))}deg)`;
+
+        // ตรวจสอบว่าอยู่ในช่วง Min-Max หรือไม่
+        if (pitch >= targetMin && pitch <= targetMax) {
+            status.innerText = "สถานะ: เสียงดี (In Tune) ✨";
+            status.style.color = "var(--success)";
+            advice.innerHTML = `ความถี่ <b>${pitch.toFixed(2)} Hz</b> อยู่ในเกณฑ์ที่เหมาะสมสำหรับโน้ต <b>${document.getElementById('target-note-display').innerText}</b> แล้ว`;
+        } else if (pitch > targetMax) {
+            status.innerText = "สถานะ: เสียงสูงไป";
+            status.style.color = "#d35400";
+            advice.innerHTML = currentMode === 'none' ? "<b>วิธีแก้:</b> ให้ผ่อนหน้ากลองลงให้หย่อนขึ้น" : "<b>วิธีแก้:</b> เพิ่มมวลวัสดุ หรือ ขยายรัศมีการติดออกไปทางขอบ";
+        } else {
+            status.innerText = "สถานะ: เสียงต่ำไป";
+            status.style.color = "#2980b9";
+            advice.innerHTML = currentMode === 'none' ? "<b>วิธีแก้:</b> ให้ขันเชือกหน้ากลองให้ตึงขึ้น" : "<b>วิธีแก้:</b> ลดมวลวัสดุ หรือ บีบรัศมีการติดเข้าหาศูนย์กลาง";
+        }
+    }
+</script>
+
+<script>
+  // ลงทะเบียน Service Worker เมื่อหน้าเว็บโหลดเสร็จ
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "กลองยาว จูนเนอร์ (Klong Yao Tuner)",
+  "short_name": "กลองยาวจูนเนอร์",
+  "description": "แอปวิเคราะห์และปรับแต่งเสียงกลองยาว ด้วยข้อมูลจากการทดลองจริง",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "th",
+  "background_color": "#fdf2e9",
+  "theme_color": "#d35400",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png",
+      "purpose": "any maskable" }
+  ]
+}
